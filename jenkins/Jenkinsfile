@@ -148,8 +148,7 @@ pipeline {
             post { 
                 always { 
                     script {
-                        // Isolated, untill fixed (ISSUE #5 - https://github.com/adisakshya/pipeline_demo/issues/5)
-                        // getTestReports(VERSION)
+                        getTestReports(VERSION)
                         echo 'Removing test image'
                         executeCommand('docker container prune -f && docker rmi ' + TEST_REGISTRY)
                         TEST_IMAGE = null
@@ -288,7 +287,7 @@ def getTestRegistry(String VERSION) {
  */
 def getTestReports(String VERSION) {
     def testContainerID = getTestContainerID(VERSION)
-    executeCommand('docker cp ' + testContainerID + ':/usr/src/app/build .')
+    executeCommand('docker cp ' + testContainerID + ':/usr/src/app/build ./src/')
     junit './src/build/reports/*.xml'
 }
 
